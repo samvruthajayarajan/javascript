@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script>
+    const un="sam";
+    const ps=1234;
+
+    var name=prompt("enter username")
+    var pass=parseInt(prompt("enter the password"))
+
+    if(name==un && pass==ps){
+        document.write("Login successfully")
+    }
+    else if(name!=un && pass==ps){
+        document.write("Wrong username")
+    }
+    else if(name=un && pass!=ps){
+        document.write("Wrong password")
+    }
+    else{
+        document.write("Error")
+    }
+</script>
+</body>
+</html>
