@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <center>
+    <style>
+        .grid-container{
+            display: inline grid;
+            grid-template-columns: auto auto auto;
+            gap: 5px;
+            background-color:rgb(229,236,238);
+            padding: 10px;
+            justify-content: center;
+        }
+        .a{
+            background-color:#98d6e3;
+            box-shadow: 3px 3px 3px rgb(78, 64, 64);
+            text-align: center;
+            padding: 10px;
+            margin: 5px;
+            font-size: 10px;
+        }
+        
+        .item1{
+            display: grid;
+            grid-column-start: 1;
+            grid-column-end: 5;
+            background-color: #fcfdfc;
+            padding: 10px;
+        }
+        .item2{
+            grid-column-start: 1;
+            grid-column-end: 5;
+            background-color:#98d6e3;
+            padding: 10px;
+            box-shadow: 3px 3px 3px rgb(78, 64, 64);
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+    <input type="text" class="item1" id="result">
+      <button onclick="dis('1')" class="a">1</button>
+      <button onclick="dis('2')" class="a">2</button>
+      <button onclick="dis('3')" class="a">3</button>
+      <button onclick="dis('+')" class="a">+</button>
+      <button onclick="dis('4')" class="a">4</button>
+      <button onclick="dis('5')" class="a">5</button>
+      <button onclick="dis('6')" class="a">6</button>
+      <button onclick="dis('-')" class="a">-</button>
+      <button onclick="dis('7')" class="a">7</button>
+      <button onclick="dis('8')" class="a">8</button>
+      <button onclick="dis('9')" class="a">9</button>
+      <button onclick="dis('*')"  class="a">*</button>
+      <button onclick="clearr()" class="a">CE</button>
+      <button onclick="dis('0')"  class="a">0</button>
+      <button onclick="dis('.')" class="a">.</button>
+      <button onclick="dis('/')" class="a">/</button>
+      <button onclick="calculate()" class="item2">=</button>  
+    </div>
+    <script>
+        let dis=(x)=>{
+            document.getElementById("result").value+=x;
+        }
+        let calculate=()=>{
+            let p=document.getElementById("result").value;
+            if(p==""){
+                alert("please enter a number");
+            }
+            else{
+               let q=eval(p)
+               document.getElementById("result").value=q;
+            }
+        }
+        let clearr=()=>{
+            document.getElementById("result").value="";
+        }
+    </script>
+</body>
+</center>
+</html>

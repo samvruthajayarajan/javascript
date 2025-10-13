@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document</title>
+  <style>
+    .container {
+      display: inline-grid;
+      grid-template-columns: auto auto auto auto;
+      background-color: rgb(222, 226, 227);
+      padding: 5px;
+    }
+    .a {
+      background-color: #98d6e3;
+      box-shadow: 3px 3px 3px rgb(79, 77, 77);
+      padding: 15px;
+      margin: 5px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 20px;
+    }
+    .item1 {
+      grid-column-start: 1;
+      grid-column-end: 5;
+      padding: 15px;
+      margin: 5px;
+      background-color: rgb(250, 250, 251);
+      font-size: 24px;
+      text-align: right;
+      box-shadow: inset 0 0 5px #aaa;
+    }
+    .item2 {
+      background-color: #98d6e3;
+      box-shadow: 3px 3px rgb(93, 90, 90);
+      padding: 10px;
+      margin: 5px;
+      grid-column-start: 1;
+      grid-column-end: 5;
+      text-align: center;
+      font-size: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <center>
+    <div class="container">
+      <div class="item1" id="display">0</div>
+      <div class="a">1</div>
+      <div class="a">2</div>
+      <div class="a">3</div>
+      <div class="a">+</div>
+      <div class="a">4</div>
+      <div class="a">5</div>
+      <div class="a">6</div>
+      <div class="a">-</div>
+      <div class="a">7</div>
+      <div class="a">8</div>
+      <div class="a">9</div>
+      <div class="a">x</div>
+      <div class="a">CE</div>
+      <div class="a">0</div>
+      <div class="a">.</div>
+      <div class="a">/</div>
+      <div class="item2" id="equals">=</div>
+    </div>
+  </center>
+
+  <script>
+    const display = document.getElementById("display");
+    const buttons = document.querySelectorAll(".a");
+    const equals = document.getElementById("equals");
+
+    let currentInput = "";
+    let resetNext = false;
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        const value = button.textContent;
+
+        if (value=="CE") {
+          currentInput = "";
+          display.textContent = "0";
+        } 
+        else if (value=="x") {
+          currentInput += "*";
+          display.textContent = currentInput;
+        } 
+        else if (value == "/") {
+          currentInput += "/";
+          display.textContent = currentInput;
+        } 
+        else if (["+", "-", "."].includes(value) || !isNaN(value)) {
+          if (resetNext) {
+            currentInput="";
+            resetNext=false;
+          }
+          currentInput+= value;
+          display.textContent=currentInput;
+        }
+      });
+    });
+
+    equals.addEventListener("click", () => {
+      try {
+        const result=eval(currentInput);
+        display.textContent = result;
+        currentInput = result.toString();
+        resetNext = true;
+      } catch {
+        display.textContent = "Error";
+        currentInput = "";
+      }
+    });
+  </script>
+</body>
+</html>

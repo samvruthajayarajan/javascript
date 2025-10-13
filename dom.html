@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="text">click on the button</h1>
+    <img id="img" src="imagedeli.jpeg" alt="img1" height="200px" width="200px">
+    <div id="one" style="background-color:wheat; height: 200px; width: 200px;"></div>
+    <br><br>
+    <button onclick="changeImage()">click</button>
+    <script>
+        let ischanged=false;
+        function changeImage()
+        {
+            if(ischanged){
+            document.getElementById('text').innerText="welcome";
+            document.getElementById('img').src="tutor.avif";
+            document.getElementById('one').style.backgroundColor="green";
+            }
+            else{
+            document.getElementById('text').innerText="click on the button";
+            document.getElementById('img').src="imagedeli.jpeg";
+            document.getElementById('one').style.backgroundColor="wheat";
+            }
+            ischanged=!ischanged;
+        }
+    </script>
+</body>
+</html>

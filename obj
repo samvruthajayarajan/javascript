@@ -1,0 +1,14 @@
+let book={
+    title:"A Christmas Carol",
+    author:"Charles Dickens",
+    pages:"206"
+};
+console.log(book);
+book.pages="200";
+console.log(book);
+book.publisher="dc books";
+console.log(book);
+delete book.author;
+console.log(book);
+
+
